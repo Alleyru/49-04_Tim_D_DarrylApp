@@ -144,7 +144,6 @@ if ($dipilih) {
 
     </main>
 
-    <!-- ===== POP-UP TAMBAH KENDARAAN ===== -->
     <dialog id="modalKendaraan">
         <form method="post" action="simpan_kendaraan.php" class="form-modal">
             <div class="judul-modal">
@@ -189,7 +188,6 @@ if ($dipilih) {
         </form>
     </dialog>
 
-    <!-- ===== POP-UP TAMBAH PERAWATAN (dropdown dari tabel kendaraan) ===== -->
     <?php if (count($daftar) > 0): ?>
     <dialog id="modalPerawatan">
         <form method="post" action="simpan_perawatan.php" class="form-modal">
@@ -247,7 +245,6 @@ if ($dipilih) {
             document.getElementById(id).close();
         }
 
-        // Tampilkan kolom ketik sendiri jika memilih "Lainnya"
         function cekLainnya(select, idInput) {
             var input = document.getElementById(idInput);
             var tampil = select.value === 'Lainnya';
@@ -257,11 +254,11 @@ if ($dipilih) {
         }
 
         document.querySelectorAll('dialog').forEach(function (d) {
-            // Klik di luar kotak = tutup (Esc sudah otomatis menutup)
+
             d.addEventListener('click', function (e) {
                 if (e.target === d) d.close();
             });
-            // Setiap pop-up ditutup, form dikosongkan lagi
+
             d.addEventListener('close', function () {
                 d.querySelector('form').reset();
                 d.querySelectorAll('.input-lainnya').forEach(function (el) {
